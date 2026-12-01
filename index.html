@@ -84,17 +84,125 @@
           Essential Git commands for everyday development.
         </p>
 
-        <div
-          class="mt-12 flex items-center gap-2 text-sm text-slate-500"
+        <a
+          href="#getting-started"
+          class="mt-12 flex items-center gap-2 text-sm text-slate-500 transition hover:text-emerald-400"
         >
           <i data-lucide="chevron-down" class="h-5 w-5 animate-bounce"></i>
-          <span>Commands coming soon</span>
+          <span>Browse commands</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="getting-started" class="border-t border-slate-800/80 bg-slate-950 px-6 py-20">
+      <div class="mx-auto max-w-5xl">
+        <div class="mb-12 text-center">
+          <h2 class="mb-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Getting Started
+          </h2>
+          <p class="text-slate-400">
+            Initialize a repository and make your first commit.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <article
+            class="group rounded-2xl border border-slate-800 bg-slate-900/60 p-6 shadow-lg shadow-black/20 transition hover:border-emerald-500/40"
+          >
+            <div class="mb-4 flex items-start justify-between gap-3">
+              <code
+                class="block break-all rounded-lg bg-slate-950 px-3 py-2 font-mono text-sm text-emerald-400"
+              >git init</code>
+              <button
+                type="button"
+                class="copy-btn shrink-0 rounded-lg border border-slate-700 bg-slate-800 p-2 text-slate-400 transition hover:border-emerald-500/50 hover:text-emerald-400"
+                data-copy="git init"
+                aria-label="Copy git init"
+              >
+                <i data-lucide="copy" class="h-4 w-4 copy-icon"></i>
+                <i data-lucide="check" class="hidden h-4 w-4 check-icon text-emerald-400"></i>
+              </button>
+            </div>
+            <p class="text-sm leading-relaxed text-slate-400">
+              Initialize a Git repository.
+            </p>
+          </article>
+
+          <article
+            class="group rounded-2xl border border-slate-800 bg-slate-900/60 p-6 shadow-lg shadow-black/20 transition hover:border-emerald-500/40"
+          >
+            <div class="mb-4 flex items-start justify-between gap-3">
+              <code
+                class="block break-all rounded-lg bg-slate-950 px-3 py-2 font-mono text-sm text-emerald-400"
+              >git add .</code>
+              <button
+                type="button"
+                class="copy-btn shrink-0 rounded-lg border border-slate-700 bg-slate-800 p-2 text-slate-400 transition hover:border-emerald-500/50 hover:text-emerald-400"
+                data-copy="git add ."
+                aria-label="Copy git add ."
+              >
+                <i data-lucide="copy" class="h-4 w-4 copy-icon"></i>
+                <i data-lucide="check" class="hidden h-4 w-4 check-icon text-emerald-400"></i>
+              </button>
+            </div>
+            <p class="text-sm leading-relaxed text-slate-400">
+              Stage all changes.
+            </p>
+          </article>
+
+          <article
+            class="group rounded-2xl border border-slate-800 bg-slate-900/60 p-6 shadow-lg shadow-black/20 transition hover:border-emerald-500/40"
+          >
+            <div class="mb-4 flex items-start justify-between gap-3">
+              <code
+                class="block break-all rounded-lg bg-slate-950 px-3 py-2 font-mono text-sm text-emerald-400"
+              >git commit -m "Initial project setup"</code>
+              <button
+                type="button"
+                class="copy-btn shrink-0 rounded-lg border border-slate-700 bg-slate-800 p-2 text-slate-400 transition hover:border-emerald-500/50 hover:text-emerald-400"
+                data-copy='git commit -m "Initial project setup"'
+                aria-label="Copy git commit command"
+              >
+                <i data-lucide="copy" class="h-4 w-4 copy-icon"></i>
+                <i data-lucide="check" class="hidden h-4 w-4 check-icon text-emerald-400"></i>
+              </button>
+            </div>
+            <p class="text-sm leading-relaxed text-slate-400">
+              Save changes as a commit.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
     <script>
       lucide.createIcons();
+
+      document.querySelectorAll(".copy-btn").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const text = button.getAttribute("data-copy");
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+          }
+
+          const copyIcon = button.querySelector(".copy-icon");
+          const checkIcon = button.querySelector(".check-icon");
+          copyIcon.classList.add("hidden");
+          checkIcon.classList.remove("hidden");
+
+          setTimeout(() => {
+            copyIcon.classList.remove("hidden");
+            checkIcon.classList.add("hidden");
+          }, 1500);
+        });
+      });
     </script>
   </body>
 </html>
